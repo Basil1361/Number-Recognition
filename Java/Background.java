@@ -7,6 +7,5 @@ class Background{
         frame.setSize(720, 480);
         frame.add(new UI());
         frame.setVisible(true);
-
     }
 }
