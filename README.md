@@ -3,8 +3,10 @@ This is the model for Digit Prediction:
 Project Structure:
 
 Java
-|_____Background.java
-|_____UI.java
+|
+|__ Background.java
+| 
+|__ UI.java
 
 UI is the design of the model
 
