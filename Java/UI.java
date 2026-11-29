@@ -34,11 +34,13 @@ class UI extends JPanel{
         add(pane);
         // adding an invisible box for spacing.
         pane.add(Box.createRigidArea(new Dimension(0, 10)));
-        pane.add(new Drawing());
+        Drawing drawing = new Drawing();
         pane.add(Box.createRigidArea(new Dimension(0, 5)));
-        pane.add(new Buttons());
+        Message message = new Message();
+        pane.add(new Buttons(message, drawing));
+        pane.add(drawing);
         pane.add(Box.createRigidArea(new Dimension(0, 5)));
-        pane.add(new Message());
+        pane.add(message);
     }
 }
 // adding drawing here.
@@ -52,8 +54,14 @@ class Drawing extends JPanel{
     // this stores all the "strokes"
     ArrayList<Point> strokes = new ArrayList<Point>();
     Point origin;
-    Drawing(){
 
+    public void clearDrawing(){
+        strokes.clear();
+        coordinates.clear();
+        repaint();
+    }
+
+    Drawing(){
     class Draw extends JPanel{
         @Override
         protected void paintComponent(Graphics g){
@@ -76,6 +84,7 @@ class Drawing extends JPanel{
         drawingBox.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2));
         drawingBox.setAlignmentX(Component.CENTER_ALIGNMENT);
         add(drawingBox);
+        
         // when I draw, it covers two things:
         // when I press, it starts to draw, 
         // when I drag, it continues to draw.
@@ -92,20 +101,24 @@ class Drawing extends JPanel{
                 origin = e.getPoint();
                 drawingBox.repaint();
             }
-
         }
+
         Sketch sketch = new Sketch();
         drawingBox.addMouseListener(sketch);
         drawingBox.addMouseMotionListener(sketch);
+
     }
 }
 
 // creating two buttons
 class Buttons extends JPanel{
-    Buttons(){
+    Buttons(Message message, Drawing drawing){
         JButton predict = new JButton("Predict");
         JButton clear = new JButton("Clear");
-
+        clear.addActionListener(e -> {
+            drawing.clearDrawing();
+            message.setPrediction("Done Reset");
+        });
         predict.setBackground(new Color(0, 136, 255));
         predict.setPreferredSize(new Dimension(100,30));
         clear.setPreferredSize(new Dimension(100,30));
@@ -117,13 +130,14 @@ class Buttons extends JPanel{
 }
 
 class Message extends JPanel{
+    private final JLabel label = new JLabel("Prediction: ");
     Message(){
         JPanel box = new JPanel(new BorderLayout());
         box.setPreferredSize(new Dimension(300, 100));
         box.setAlignmentX(Component.CENTER_ALIGNMENT);
         box.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
         // -----------------------
-        JLabel label = new JLabel("Prediction: ");
+        
         label.setFont(new Font("Arial", Font.BOLD, 24));
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
         label.setHorizontalAlignment(JLabel.CENTER);
@@ -131,5 +145,9 @@ class Message extends JPanel{
         // -----------------------
         box.add(label, BorderLayout.CENTER);
         add(box);
+    }
+
+    public void setPrediction(String text){
+        label.setText(text);
     }
 }
