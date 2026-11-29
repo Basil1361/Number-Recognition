@@ -129,6 +129,7 @@ class Buttons extends JPanel{
                     pw.println();
                 }
                 pw.close();
+                message.setPrediction("Prediction Completed");
             }
             catch(IOException ex){
             }
