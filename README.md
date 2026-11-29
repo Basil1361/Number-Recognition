@@ -7,7 +7,20 @@
 - This is especially meaningful because I see the potential of turning handwritten notes into computer font that is easily readable.
 
 ## How It Works
+Model:
+1. Uses KNN model
+2. Undergo KFold to reduce bias.
 
+Part 1:
+- User Draws something
+- Each coordinate of the drawing is recorded
+- Exported to CSV File
+
+Part 2:
+- Read by model.ipynb
+- Coordinates are modified into DataFrame structure.
+- Coordinates are normalised, and went spatial resampling to collect 8 points
+- These 8 points are being predicted by the model to determine digit output. 
 
 ### Diagram:
 ![alt text](image-1.png)
@@ -16,7 +29,7 @@
 - During Export/Import of CSV, you can change the directory of export.
 - Change the export directory at `UI.java`, under `class Buttons`, at `try PrintWriter` line
 - Change the import directory at `model.ipynb`, under block, first line that shows:
-`df = pd.read_csv("D:/Data Science Project/numbers.csv")`
+`df = pd.read_csv("Java/numbers.csv")`
 
 ## Roadmap 
 - [x] Model Preparation
@@ -76,7 +89,8 @@ After that: you should download these dependencies:
 
 ### Install Jupyter Notebook
 - `pip install jupyterlab`
-Selecting the virtual env:
+
+### Specify the browser kernel.
 - `python -m ipykernel install --user --name=number-recognition --display-name="Number Recognition (.venv)"`
 
 ### Install JDK 25
@@ -101,7 +115,7 @@ Option 1:
 - Run:
 `jupyter nbconvert --to notebook --execute model.ipynb --output model-executed.ipynb --ExecutePreprocessor.timeout=600`
 - Results are in:
-``grep -o 'Predicted digit: [0-9]*' model-executed.ipynb | grep -o '[0-9]*'`
+`grep -o 'Predicted digit: [0-9]*' model-executed.ipynb | grep -o '[0-9]*'`
 
 Option 2:
 - go to project root where you install jupyter, ensure .venv is activated.
