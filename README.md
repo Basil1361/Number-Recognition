@@ -47,17 +47,18 @@ Part 2:
 
 ## Tech stack: 
 * Language: Python, Java
-* Libraries: Swing, Awt, Pandas, IO, Util, Numpy
-* External tools: (Bash for prediction output)
+* Libraries: Swing, Awt, Pandas, IO, Util, Numpy, Scikit Learn
+* External tools: Jupyter Notebook
 * Data storage: CSV File.
 
 ## Installation Setup Instructions:
 ### Supported Setup:
-- Git Bash
+- Linux
 - JDK 25 
 - Python 3.12.10
+- Internet **must** be present to download dataset.
 
-### Install Git Bash
+### Install Git
 * `sudo apt install git`
 > dnf is used if it's Fedora family distruibution.
 

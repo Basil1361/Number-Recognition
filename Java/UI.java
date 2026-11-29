@@ -9,8 +9,8 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
-import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import javax.swing.BorderFactory;
@@ -144,7 +144,8 @@ class Buttons extends JPanel{
                     message.setPrediction("CSV Loaded for Prediction");
                 }
             }
-            catch(IOException ex){
+            catch(FileNotFoundException ex){
+                System.err.println("Could not open or create the file: " + ex.getMessage());
             }
         });
         JButton clear = new JButton("Clear");
