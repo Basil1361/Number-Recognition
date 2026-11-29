@@ -22,7 +22,10 @@
 - There should be a prediction digit at the terminal. 
 
 ### Very Important Note:
-- During export of csv, you can change the directory of export.
+- During Export/Import of CSV, you can change the directory of export.
+- Change the export directory at `UI.java`, under `class Buttons`, at `try PrintWriter` line
+- Change the import directory at `model.ipynb`, under block, first line that shows:
+`df = pd.read_csv("D:/Data Science Project/numbers.csv")`
 
 ## Roadmap 
 - [x] Model Preparation
