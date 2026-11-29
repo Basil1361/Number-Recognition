@@ -125,7 +125,7 @@ class Buttons extends JPanel{
     Buttons(Message message, Drawing drawing){
         JButton predict = new JButton("Predict");
         predict.addActionListener(e -> {
-            try(PrintWriter pw = new PrintWriter(new FileOutputStream("D:/Data Science Project/numbers.csv"))){
+            try(PrintWriter pw = new PrintWriter(new FileOutputStream("numbers.csv"))){
                 pw.println("x,y");
                 for (Point point : drawing.strokes){
                     pw.print(point.x);
