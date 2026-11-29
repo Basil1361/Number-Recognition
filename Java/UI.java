@@ -129,7 +129,7 @@ class Buttons extends JPanel{
                     pw.println();
                 }
                 pw.close();
-                message.setPrediction("Use Model Jupyter for Prediction");
+                message.setPrediction("CSV Loaded for Prediction");
             }
             catch(IOException ex){
             }
@@ -158,7 +158,7 @@ class Message extends JPanel{
         box.setBorder(BorderFactory.createLineBorder(Color.GRAY, 2));
         // -----------------------
         
-        label.setFont(new Font("Arial", Font.BOLD, 24));
+        label.setFont(new Font("Arial", Font.BOLD, 16));
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
         label.setHorizontalAlignment(JLabel.CENTER);
         label.setVerticalAlignment(JLabel.CENTER);
