@@ -25,42 +25,48 @@ import javax.swing.JPanel;
 class UI extends JPanel{
     
     public UI(){
-        // Reference:
-        // https://docs.oracle.com/javase/tutorial/uiswing/layout/box.html?
+        // Layout Reference (creating transparent boxes)
+        // https://docs.oracle.com/javase/tutorial/uiswing/layout/box.html
+
         JPanel pane = new JPanel();
         pane.setLayout(new BoxLayout(pane, BoxLayout.Y_AXIS));
+        // Title -----------
         JLabel title = new JLabel("<html><h1><b>Draw one digit (0–9)</b></h1></html>");
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
         title.setHorizontalAlignment(JLabel.CENTER);
-        // after everything is completed.
         pane.add(title);
-        add(pane);
-        // adding an invisible box for spacing.
         pane.add(Box.createRigidArea(new Dimension(0, 10)));
+
+        // Drawing + Canvas -----------
         Drawing drawing = new Drawing();
         pane.add(Box.createRigidArea(new Dimension(0, 5)));
+
+        // Prediction Label + Button -----------
         Message message = new Message();
         pane.add(new Buttons(message, drawing));
         pane.add(drawing);
-        pane.add(Box.createRigidArea(new Dimension(0, 5)));
+        pane.add(Box.createRigidArea(new Dimension(0,5)));
         pane.add(message);
+
+        // Remember, this add(pane) means the UI adds pane in!
+        add(pane);
     }
 }
-// adding drawing here.
-// since the website's one surrounds the entire window, we create a new panel that determines it's size.
-// we can actually use this. instead.
 
-// I want to do doodles that exist in the designated box area.
+// Doing doodles that exist in the designated box area. Cannot be drawn outside of box.
+// Reference: https://docs.oracle.com/javase/tutorial/uiswing/painting/step2.html
 class Drawing extends JPanel{
-    // this stores all the coordinates
+    // Mouse Hover Points -----------
+    // Coordinates is when I start to click
     ArrayList<Point> coordinates = new ArrayList<Point>();
-    // this stores all the "strokes"
+    // This is when I start from the point of clicking to drag until stop.
     ArrayList<Point> strokes = new ArrayList<Point>();
+    // This is origin point, when I start to plot.
     Point origin;
 
-    public void clearDrawing(){
-        strokes.clear();
+    public void clearDrawing() {
         coordinates.clear();
+        strokes.clear();
         repaint();
     }
 
@@ -114,15 +120,14 @@ class Drawing extends JPanel{
 }
 
 // creating two buttons
+// .x and .y outputs integers.
 class Buttons extends JPanel{
     Buttons(Message message, Drawing drawing){
         JButton predict = new JButton("Predict");
         predict.addActionListener(e -> {
-            try{
-                PrintWriter pw = new PrintWriter(new FileOutputStream("D:/Data Science Project/letters.csv"));
-                // extract strokes.
+            try(PrintWriter pw = new PrintWriter(new FileOutputStream("D:/Data Science Project/numbers.csv"))){
                 pw.println("x,y");
-                for (Point point : drawing.strokes) {
+                for (Point point : drawing.strokes){
                     pw.print(point.x);
                     pw.print(",");
                     pw.print(point.y);
@@ -148,7 +153,6 @@ class Buttons extends JPanel{
         add(clear);
     }
 }
-
 class Message extends JPanel{
     private final JLabel label = new JLabel("Prediction: ");
     Message(){
@@ -162,12 +166,11 @@ class Message extends JPanel{
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
         label.setHorizontalAlignment(JLabel.CENTER);
         label.setVerticalAlignment(JLabel.CENTER);
-        // -----------------------
         box.add(label, BorderLayout.CENTER);
         add(box);
     }
 
-    public void setPrediction(String text){
+    public void setPrediction(String text) {
         label.setText(text);
     }
 }
