@@ -129,7 +129,7 @@ class Buttons extends JPanel{
                     pw.println();
                 }
                 pw.close();
-                message.setPrediction("Prediction Completed");
+                message.setPrediction("Use Model Jupyter for Prediction");
             }
             catch(IOException ex){
             }
