@@ -7,18 +7,25 @@
 - This is especially meaningful because I see the potential of turning handwritten notes into computer font that is easily readable.
 
 ## How It Works
-- section that gives a high-level summary of the project and embeds your system diagram as an image. If your architecture drifted from your plan during the build, update the diagram so it matches the final code.
+### Part 1: 
+- Run Background.java with `java Background.java`
+- When it runs, there will be a window display that allows you to draw in a canvas (gray background). 
+- You can press clear if you want to clear the canvas.
+- Once completed, you can press the Predict Button
 
-# tech stack: 
+### Part 2:
+- Head over to `model.ipynb` 
+- Run every block of program.
+- There should be a prediction digit at the terminal. 
+
+### Very Important Note:
+- During export of csv, you can change the directory of export.
+
+# Tech stack: 
 * Language: Python, Java
 * Libraries: Swing, Awt, Pandas, IO, Util, Numpy
 * External tools: Terminal (Bash for predictionoutput)
 * Data storage: CSV File.
 
 ## Step-by-step setup instructions:
-
- for someone new to clone your repo and run it in its current state. This should include whatever a grader needs to install, as well as the commands they need in order to be able to run it. This section should also include at least one example of your project running and some example input and output.
-
-    Include a roadmap using Markdown checkbox syntax (- [ ] / - [x]) that shows the tasks you completed while working on this project.
-
-    Link to your video walkthrough under a "Demo" heading.
+- 
