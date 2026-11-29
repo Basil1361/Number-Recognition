@@ -125,6 +125,10 @@ class Buttons extends JPanel{
     Buttons(Message message, Drawing drawing){
         JButton predict = new JButton("Predict");
         predict.addActionListener(e -> {
+            if (drawing.strokes.isEmpty()){
+                message.setPrediction("Draw a digit first!");
+                return;
+            }
             try(PrintWriter pw = new PrintWriter(new FileOutputStream("numbers.csv"))){
                 pw.println("x,y");
                 for (Point point : drawing.strokes){
@@ -133,8 +137,12 @@ class Buttons extends JPanel{
                     pw.print(point.y);
                     pw.println();
                 }
-                pw.close();
-                message.setPrediction("CSV Loaded for Prediction");
+                if (drawing.strokes.isEmpty()){
+                    message.setPrediction("Draw a digit first");
+                }
+                else{
+                    message.setPrediction("CSV Loaded for Prediction");
+                }
             }
             catch(IOException ex){
             }
