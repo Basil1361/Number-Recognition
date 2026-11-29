@@ -9,6 +9,9 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -114,6 +117,22 @@ class Drawing extends JPanel{
 class Buttons extends JPanel{
     Buttons(Message message, Drawing drawing){
         JButton predict = new JButton("Predict");
+        predict.addActionListener(e -> {
+            try{
+                PrintWriter pw = new PrintWriter(new FileOutputStream("D:/Data Science Project/letters.csv"));
+                // extract strokes.
+                pw.println("x,y");
+                for (Point point : drawing.strokes) {
+                    pw.print(point.x);
+                    pw.print(",");
+                    pw.print(point.y);
+                    pw.println();
+                }
+                pw.close();
+            }
+            catch(IOException ex){
+            }
+        });
         JButton clear = new JButton("Clear");
         clear.addActionListener(e -> {
             drawing.clearDrawing();
@@ -151,3 +170,4 @@ class Message extends JPanel{
         label.setText(text);
     }
 }
+
