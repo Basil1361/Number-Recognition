@@ -130,12 +130,28 @@ Option 1:
 Option 2:
 ![alt text](image-3.png)
 
-
 ## Video Walkthrough link:
-- <Link>
+- https://canva.link/artv8hhnls7dpyp
 
-## Additional
-Reference Used:
-
+## Additional Reference Used:
+### UI
+#### Layout Box:
 https://docs.oracle.com/javase/tutorial/uiswing/layout/box.html
+
+#### Drawing: 
 https://docs.oracle.com/javase/tutorial/uiswing/painting/step2.html
+
+#### Coordinate:
+https://docs.oracle.com/javase/tutorial/2d/overview/coordinate.html
+
+---
+### Model: 
+#### Spatial Resampling
+https://www.redblobgames.com/grids/line-drawing/#interpolation
+https://numpy.org/doc/stable/reference/generated/numpy.interp.html
+
+#### Syntax Documentation
+https://www.w3schools.com/c/ref_math_hypot.php
+
+#### Dataset:
+https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits
