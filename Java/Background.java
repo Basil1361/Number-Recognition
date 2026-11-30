@@ -3,7 +3,7 @@ import javax.swing.SwingUtilities;
 
 class Background{
 
-    // Basic, Ran on invokeLater so event is ran on EWT.
+    // Basic, Ran on invokeLater so event is ran on EDT.
     void main(){
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("Digit Prediction");

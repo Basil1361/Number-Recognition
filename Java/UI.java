@@ -58,19 +58,17 @@ class Drawing extends JPanel{
     /*
     Thinking process:
     I want my mouse to record my drag positions.
-    Strokes store that drag, and I store the coordinates later in a CSV file to be able to be access later through model.ipynb.
-    The coordinates array is to prevent the joining of lines when I release my mouse and
-    start a new line. 
+    Strokes store that drag, and I store those coordinates 
+    later in a CSV file.
+    Separate strokes are handles through resetting origin on new mouse press.
     */
     
-    ArrayList<Point> coordinates = new ArrayList<Point>();
-    ArrayList<Point> strokes = new ArrayList<Point>();
+    ArrayList<Point> strokes = new ArrayList<>();
     // This is origin point, when I start to plot.
     Point origin;
 
     // this is part of the clear button program.
     public void clearDrawing() {
-        coordinates.clear();
         strokes.clear();
         repaint();
     }
@@ -78,22 +76,10 @@ class Drawing extends JPanel{
     /*
     Thinking Process: 
     Why i += 2? 
-    Let's say 
-    Point A = index 0 (with coordinate x1, y1)
-    Point B = index 1 (with coordinate x2, y2)
-    Point C = index 2 (with coordinate x3, y3)
-
-    Now the Idea is: We Want a line between A -> B, and B -> C ....
-    So: 
-    When i = 1, 
-    prev = strokes.get(0) = A
-    current = strokes.get(1) = B
-    Line A -> B is drawn.
-
-    When i = 2,
-    prev = strokes.get(1) = B
-    current = strokes.get(2) = C
-    Line B -> C is drawn
+    1. Loop visits every i = 1,3,5.
+    2. When I drag, mouseDragged is activated
+    3. It will capture something like [A,B,B,C]
+    4. The loop captures lines of A -> B and B -> C
     */
     Drawing(){
     class Draw extends JPanel{
@@ -101,11 +87,14 @@ class Drawing extends JPanel{
         protected void paintComponent(Graphics g){
             super.paintComponent(g);
             Graphics2D g2 = (Graphics2D) g.create();
-            g2.setStroke(new BasicStroke(4.0f));
+            try{g2.setStroke(new BasicStroke(4.0f));
             for (int i = 1; i < strokes.size(); i+=2){
                 Point prev = strokes.get(i-1);
                 Point current = strokes.get(i);
                 g2.drawLine(prev.x, prev.y, current.x, current.y);
+            }}
+            finally{
+                g2.dispose();
             }
         }
     }
@@ -161,18 +150,14 @@ class Buttons extends JPanel{
             try(PrintWriter pw = new PrintWriter(new FileOutputStream("numbers.csv"))){
                 pw.println("x,y");
                 for (Point point : drawing.strokes){
-                    // getX() and getY() outputs floats.
+                    // getX() and getY() outputs double.
                     pw.print(point.x);
                     pw.print(",");
                     pw.print(point.y);
                     pw.println();
                 }
-                if (drawing.strokes.isEmpty()){
-                    message.setPrediction("Draw a digit first");
-                }
-                else{
-                    message.setPrediction("CSV Loaded for Prediction");
-                }
+                message.setPrediction("CSV Loaded for Prediction");
+                
             }
             catch(FileNotFoundException ex){
                 System.err.println("Could not open or create the file: " + ex.getMessage());
