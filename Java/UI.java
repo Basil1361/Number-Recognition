@@ -20,14 +20,10 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-// I want the UI to follow the image given. 
-
 class UI extends JPanel{
+
     
     public UI(){
-        // Layout Reference (creating transparent boxes)
-        // https://docs.oracle.com/javase/tutorial/uiswing/layout/box.html
-
         JPanel pane = new JPanel();
         pane.setLayout(new BoxLayout(pane, BoxLayout.Y_AXIS));
         // Title -----------
@@ -35,6 +31,8 @@ class UI extends JPanel{
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
         title.setHorizontalAlignment(JLabel.CENTER);
         pane.add(title);
+
+        // Adding an empty box to leave vertical space.
         pane.add(Box.createRigidArea(new Dimension(0, 10)));
 
         // Drawing + Canvas -----------
@@ -48,35 +46,62 @@ class UI extends JPanel{
         pane.add(Box.createRigidArea(new Dimension(0,5)));
         pane.add(message);
 
-        // Remember, this add(pane) means the UI adds pane in!
+        // add(pane) means the UI adds pane in!
         add(pane);
     }
 }
 
-// Doing doodles that exist in the designated box area. Cannot be drawn outside of box.
-// Reference: https://docs.oracle.com/javase/tutorial/uiswing/painting/step2.html
+
 class Drawing extends JPanel{
     // Mouse Hover Points -----------
-    // Coordinates is when I start to click
+
+    /*
+    Thinking process:
+    I want my mouse to record my drag positions.
+    Strokes store that drag, and I store the coordinates later in a CSV file to be able to be access later through model.ipynb.
+    The coordinates array is to prevent the joining of lines when I release my mouse and
+    start a new line. 
+    */
+    
     ArrayList<Point> coordinates = new ArrayList<Point>();
-    // This is when I start from the point of clicking to drag until stop.
     ArrayList<Point> strokes = new ArrayList<Point>();
     // This is origin point, when I start to plot.
     Point origin;
 
+    // this is part of the clear button program.
     public void clearDrawing() {
         coordinates.clear();
         strokes.clear();
         repaint();
     }
 
+    /*
+    Thinking Process: 
+    Why i += 2? 
+    Let's say 
+    Point A = index 0 (with coordinate x1, y1)
+    Point B = index 1 (with coordinate x2, y2)
+    Point C = index 2 (with coordinate x3, y3)
+
+    Now the Idea is: We Want a line between A -> B, and B -> C ....
+    So: 
+    When i = 1, 
+    prev = strokes.get(0) = A
+    current = strokes.get(1) = B
+    Line A -> B is drawn.
+
+    When i = 2,
+    prev = strokes.get(1) = B
+    current = strokes.get(2) = C
+    Line B -> C is drawn
+    */
     Drawing(){
     class Draw extends JPanel{
         @Override
         protected void paintComponent(Graphics g){
             super.paintComponent(g);
             Graphics2D g2 = (Graphics2D) g.create();
-            g2.setStroke(new BasicStroke(4.0f)); // 4px wide solid line
+            g2.setStroke(new BasicStroke(4.0f));
             for (int i = 1; i < strokes.size(); i+=2){
                 Point prev = strokes.get(i-1);
                 Point current = strokes.get(i);
@@ -113,6 +138,10 @@ class Drawing extends JPanel{
         }
 
         Sketch sketch = new Sketch();
+        /*
+        MouseListener detects when I press the button to start drawing, 
+        MouseMotionListener tracks where I drag the mouse to start drawing.
+         */
         drawingBox.addMouseListener(sketch);
         drawingBox.addMouseMotionListener(sketch);
 
@@ -132,6 +161,7 @@ class Buttons extends JPanel{
             try(PrintWriter pw = new PrintWriter(new FileOutputStream("numbers.csv"))){
                 pw.println("x,y");
                 for (Point point : drawing.strokes){
+                    // getX() and getY() outputs floats.
                     pw.print(point.x);
                     pw.print(",");
                     pw.print(point.y);

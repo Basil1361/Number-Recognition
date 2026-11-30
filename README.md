@@ -121,6 +121,7 @@ Option 1:
 Option 2:
 - go to project root where you install jupyter, ensure .venv is activated.
 - Run `jupyter lab` 
+- Browser needed! 
 - Can change directory of export/import of csv file, and can run the entire cell to show output.
 ## Example Output:
 Option 1: 
@@ -129,6 +130,12 @@ Option 1:
 Option 2:
 ![alt text](image-3.png)
 
+
 ## Video Walkthrough link:
 - <Link>
 
+## Additional
+Reference Used:
+
+https://docs.oracle.com/javase/tutorial/uiswing/layout/box.html
+https://docs.oracle.com/javase/tutorial/uiswing/painting/step2.html
